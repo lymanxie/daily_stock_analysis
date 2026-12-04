@@ -1,0 +1,10 @@
+--- /tmp/realtime_types.py.orig	2026-12-04 17:14:24.241079183 +0800
++++ /home/ubuntu/work/dsa-dev/data_provider/realtime_types.py	2026-12-04 17:01:47.505596186 +0800
+@@ -97,6 +97,7 @@
+     AKSHARE_EM = "akshare_em"       # 东方财富（akshare库）
+     AKSHARE_SINA = "akshare_sina"   # 新浪财经
+     AKSHARE_QQ = "akshare_qq"       # 腾讯财经
++    FUYAO = "fuyao"                 # 富耀
+     TUSHARE = "tushare"             # Tushare Pro
+     TENCENT = "tencent"             # 腾讯直连
+     SINA = "sina"                   # 新浪直连

@@ -1,0 +1,33 @@
+--- /tmp/base.py.orig	2026-12-04 17:14:19.633059679 +0800
++++ /home/ubuntu/work/dsa-dev/data_provider/base.py	2026-12-04 17:01:47.498416876 +0800
+@@ -566,6 +566,7 @@
+     _DAILY_MARKET_FETCHER_SUPPORT = {
+         "EfinanceFetcher": {"cn"},
+         "AkshareFetcher": {"cn", "hk"},
++        "FuyaoFetcher": {"cn"},
+         "TushareFetcher": {"cn", "hk"},
+         "PytdxFetcher": {"cn"},
+         "BaostockFetcher": {"cn"},
+@@ -1092,6 +1093,10 @@
+         else:
+             logger.debug("[数据源初始化] 跳过未配置的 AlphaVantageFetcher")
+ 
++        from .fuyao_fetcher import FuyaoFetcher
++        if FuyaoFetcher.configured_api_key():
++            optional_fetchers.append(FuyaoFetcher())
++
+         # 初始化数据源列表
+         self._ensure_concurrency_guards()
+         with self._fetchers_lock:
+@@ -1655,6 +1660,11 @@
+                     if fetcher is not None and hasattr(fetcher, 'get_realtime_quote'):
+                         quote = self._call_fetcher_method(fetcher, 'get_realtime_quote', stock_code, source="tencent")
+                 
++                elif source == "fuyao":
++                    fetcher = self._get_fetcher_by_name("FuyaoFetcher", capability="realtime_quote")
++                    if fetcher is not None:
++                        quote = self._call_fetcher_method(fetcher, "get_realtime_quote", stock_code)
++
+                 elif source == "tushare":
+                     fetcher = self._get_fetcher_by_name("TushareFetcher", capability="realtime_quote")
+                     if fetcher is not None and hasattr(fetcher, 'get_realtime_quote'):
